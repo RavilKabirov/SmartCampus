@@ -28,10 +28,17 @@ describe('AC2: maximum duration of 120 minutes', () => {
   });
 
   it('marks a 121-minute request as unavailable', () => {
-    const decision = checkAvailability(room, 9 * 60, 9 * 60 + 121, CURRENT, []);
+    const now = 540;
+    const existing: Booking[] = [{ ...booking, start: 600, end: 660 }];
+    const decision = checkAvailability(room, 600, 600 + 121, now, existing);
     expect(decision.status).toBe('unavailable');
-    expect(validateInput(9 * 60, 9 * 60 + 121, CURRENT).errors).toContain(
-      'Duration cannot exceed 120 minutes.'
+    if (decision.status === 'unavailable') {
+      expect(decision.reasons).toContain(
+        'Invalid duration: Maximum booking length is 120 minutes.'
+      );
+    }
+    expect(validateInput(600, 600 + 121, now).errors).toContain(
+      'Invalid duration: Maximum booking length is 120 minutes.'
     );
   });
 });

@@ -1,5 +1,7 @@
 import type { Booking, Room, ValidationResult, Decision } from './types';
 
+const MAX_BOOKING_MINUTES = 120;
+
 /**
  * AC1: Accept only when 0 <= start < end <= 1440 and start is after the supplied current time.
  * AC2: Reject a duration longer than 120 minutes.
@@ -17,8 +19,8 @@ export function validateInput(
   if (start <= currentMinutes) {
     errors.push('Start time must be after the current time.');
   }
-  if (end - start > 120) {
-    errors.push('Duration cannot exceed 120 minutes.');
+  if (end - start > MAX_BOOKING_MINUTES) {
+    errors.push(`Invalid duration: Maximum booking length is ${MAX_BOOKING_MINUTES} minutes.`);
   }
 
   return { ok: errors.length === 0, errors };
